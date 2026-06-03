@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .landing{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px;background:linear-gradient(180deg,#fff6fb 0%,#fff 100%)}
+    .landing .lead{font-size:clamp(28px,6vw,64px);letter-spacing:4px;color:#ff5fa2;margin:0 0 12px}
+    .letters{display:inline-block}
+    .letters span{display:inline-block;padding:6px;margin:0 2px;font-weight:700;font-size:inherit;cursor:pointer;transition:transform .18s ease,color .18s}
+    .letters span:hover{transform:translateY(-6px) scale(1.08);color:#ff8ac0}
+    .enter{margin-top:18px;background:linear-gradient(90deg,#ff9ccf,#ffd05b);border:none;padding:10px 18px;border-radius:999px;color:white;font-weight:600;cursor:pointer}
+    .sub{color:var(--muted);margin-top:6px}
+  </style>
+</head>
+<body>
+  <main class="landing">
+    <h1 class="lead"> <span class="letters" id="interactiveTitle"></span></h1>
+    <p class="sub">Click the letters to make a wish, then tap Enter to see your surprise.</p>
+    <div>
+      <button id="enterBtn" class="enter">Enter</button>
+    </div>
+  </main>
+
+  <script>
+    const text = 'Happy Birthday!';
+    const container = document.getElementById('interactiveTitle');
+    let clicked = 0;
+    for(let i=0;i<text.length;i++){
+      const ch = text[i];
+      const span = document.createElement('span'); span.textContent = ch; container.appendChild(span);
+      // flying-in animation with staggered delay (slower)
+      span.style.animation = `flyIn 1000ms cubic-bezier(.2,.9,.2,1) forwards ${i*120}ms`;
+      span.addEventListener('click', ()=>{
+        span.style.transform = 'translateY(-18px) scale(1.2)'; span.style.opacity = '0.95';
+        span.style.transition = 'transform 400ms ease, opacity 400ms';
+        span.style.color = '#ff5fa2';
+        clicked++;
+        if(clicked>=Math.max(6, Math.floor(text.replace(/\s/g,'').length/2))){
+          document.getElementById('enterBtn').classList.add('glow');
+        }
+      });
+    }
+    // WebAudio chime setup
+    let audioCtx = null;
+    function ensureAudio(){ if(!audioCtx){ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); document.addEventListener('click', ()=>{ if(audioCtx.state==='suspended') audioCtx.resume(); }, {once:true}); } }
+    function playChime(){
+      try{
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const g = audioCtx.createGain(); g.gain.setValueAtTime(0, now); g.connect(audioCtx.destination);
+        const o1 = audioCtx.createOscillator(); o1.type='sine'; o1.frequency.setValueAtTime(880, now);
+        const o2 = audioCtx.createOscillator(); o2.type='triangle'; o2.frequency.setValueAtTime(1320, now);
+        o1.connect(g); o2.connect(g);
+        o1.start(now); o2.start(now);
+        g.gain.linearRampToValueAtTime(0.12, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+        o1.stop(now + 1.45); o2.stop(now + 1.45);
+      }catch(e){ /* fail silently if audio blocked */ }
+    }
+
+    // auto-glow enter button after letters fly in
+    const totalDelay = text.length * 120 + 1000;
+    setTimeout(()=>{ document.getElementById('enterBtn').classList.add('glow'); playChime(); }, totalDelay + 260);
+    function landingConfetti(){
+      const root = document.createElement('div'); root.style.position='fixed'; root.style.inset='0'; root.style.pointerEvents='none'; root.style.zIndex='999'; document.body.appendChild(root);
+      const colors = ['#ff9ccf','#ffd05b','#8ce99a','#9ad0ff','#ffb3e6'];
+      for(let i=0;i<28;i++){ const el=document.createElement('div'); el.style.position='absolute'; el.style.left = (40 + (Math.random()-0.5)*60)+'%'; el.style.top = (Math.random()*10)+'%'; el.style.width=(6+Math.random()*8)+'px'; el.style.height=(8+Math.random()*12)+'px'; el.style.background=colors[Math.floor(Math.random()*colors.length)]; el.style.borderRadius='2px'; el.style.transform='rotate('+Math.random()*360+'deg)'; root.appendChild(el); const dx=(Math.random()-0.5)*140; const dy=120+Math.random()*180; const dur=900+Math.random()*800; el.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:`translate(${dx}px, ${dy}px) rotate(${360*Math.random()}deg)`,opacity:0}],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)'}); setTimeout(()=>el.remove(),dur+40); }
+      setTimeout(()=>root.remove(),2000);
+    }
+
+    document.getElementById('enterBtn').addEventListener('click', ()=>{
+      landingConfetti();
+      document.querySelector('.landing').style.transition='transform 700ms ease, opacity 700ms';
+      document.querySelector('.landing').style.transform='translateY(-110vh)';
+      document.querySelector('.landing').style.opacity='0';
+      setTimeout(()=>{ window.location.href='main.html'; },750);
+    });
+  </script>
+</body>
+</html>

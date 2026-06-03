@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday — eCards & Photos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1 class="title">Happy Birthday, love!</h1>
+      <p class="subtitle">A little surprise just for you — click, play, and enjoy ✨</p>
+    </header>
+
+    <section class="card-grid">
+      <section class="slideshow card">
+        <div class="slide-wrap">
+          <button id="prev" class="nav">‹</button>
+          <img id="slide" alt="photo slideshow" src="" />
+          <button id="next" class="nav">›</button>
+        </div>
+        <div class="controls">
+          <button id="playPause">Play</button>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+      </section>
+
+      <section class="ecard card">
+        <h2 class="section-title">E-cards</h2>
+        <div class="cards-grid" id="ecards">
+          <!-- JS inserts interactive e-cards here -->
+        </div>
+      </section>
+
+      <section class="music card">
+        <h2 class="section-title">Background Music</h2>
+        <p>Drop your own `assets/music.mp3` to enable background music. Use the player below to control it.</p>
+        <audio id="bg-music" loop preload="none">
+          <source src="assets/music.mp3" type="audio/mpeg">
+          Your browser doesn't support audio.
+        </audio>
+        <div class="music-controls">
+          <button id="musicToggle">Play Music</button>
+          <label>Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6"></label>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">Made with ❤️ — customize the photos and messages in the `assets` folder.</footer>
+
+    <div id="confetti-root"></div>
+    <div id="hearts"></div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

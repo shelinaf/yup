@@ -1,0 +1,66 @@
+:root{
+  --bg:#fff7fb;
+  --card:#ffffffcc;
+  --accent:#ff9ccf;
+  --muted:#6b7280;
+  --glass: rgba(255,255,255,0.6);
+}
+*{box-sizing:border-box}
+body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; color:#222; margin:0; padding:24px; background-color:var(--bg);
+  background-image: radial-gradient(circle at 8% 18%, rgba(255,225,238,0.98) 0%, transparent 30%), radial-gradient(circle at 92% 82%, rgba(255,242,248,0.96) 0%, transparent 30%), linear-gradient(180deg,#fff0f6 0%, #ffd6e8 45%, #fff7fb 100%);
+  background-size: 220% 220%, 220% 220%, 100% 100%;
+  animation: bgMove 36s ease-in-out infinite alternate;
+}
+.page{max-width:1100px;margin:0 auto}
+.hero{padding:18px 8px 26px}
+.title{font-size:clamp(24px,4vw,38px);margin:0;color:#ff5fa2}
+.subtitle{margin:6px 0 0;color:var(--muted)}
+.card-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+.card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06);backdrop-filter: blur(6px)}
+.slideshow .slide-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:360px;overflow:hidden;border-radius:10px}
+.slideshow img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.slideshow img{transition:opacity 700ms cubic-bezier(.2,.9,.2,1), transform 700ms ease}
+.nav{position:absolute;top:50%;transform:translateY(-50%);background:var(--glass);border:none;padding:8px 12px;border-radius:10px;font-size:26px;cursor:pointer}
+#prev{left:12px} #next{right:12px}
+.controls{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.thumbs{display:flex;gap:8px;overflow:auto}
+.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:0.9;border:2px solid transparent}
+.thumbs img.active{border-color:var(--accent);transform:scale(1.06);box-shadow:0 6px 22px rgba(255,95,162,0.14)}
+.section-title{margin:6px 0 12px;font-size:18px;color:#ff5fa2}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.ecard .card-item{background:linear-gradient(180deg,#fff,#fffefe);padding:12px;border-radius:10px;cursor:pointer;transition:transform .18s ease}
+.card-item h3{margin:0;font-size:15px}
+.card-item p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.card-item{transition:transform 420ms cubic-bezier(.2,.9,.2,1), box-shadow 420ms}
+.card-item:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 36px rgba(15,23,42,0.08)}
+.music-controls{display:flex;align-items:center;gap:10px;margin-top:8px}
+.footer{text-align:center;color:var(--muted);padding:14px 0}
+#confetti-root{position:fixed;pointer-events:none;top:0;left:0;right:0;bottom:0;z-index:999}
+#hearts{position:fixed;inset:0;pointer-events:none;z-index:500}
+
+@media(max-width:900px){.card-grid{grid-template-columns:1fr}.slideshow .slide-wrap{height:240px}}
+
+/* landing page adjustments */
+.landing{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px}
+.landing .lead{font-size:clamp(28px,6vw,64px);letter-spacing:4px;color:#ff4f94;margin:0 0 12px}
+.letters span{display:inline-block;padding:6px;margin:0 2px;font-weight:700;cursor:pointer;opacity:0;transform:translateY(-60px) rotate(-12deg) scale(.95)}
+.enter.glow{box-shadow:0 8px 30px rgba(255,154,190,0.28);transform:translateY(-2px)}
+
+/* subtle entrance and floating animations */
+@keyframes floaty { 0% { transform: translateY(0) } 50% { transform: translateY(-8px) } 100% { transform: translateY(0) } }
+.hero{animation:floaty 10s ease-in-out infinite;}
+
+/* modal pop */
+@keyframes popIn { from{opacity:0;transform:scale(.94) translateY(8px)} to{opacity:1;transform:scale(1) translateY(0)} }
+.modal-animate{animation:popIn 480ms cubic-bezier(.2,.9,.2,1) both}
+
+/* confetti particles */
+.confetti-piece{position:absolute;width:10px;height:14px;border-radius:2px;pointer-events:none}
+
+@keyframes flyIn { from { opacity:0; transform: translateY(-60px) rotate(-12deg) scale(.95); } to { opacity:1; transform: translateY(0) rotate(0) scale(1); } }
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%, 100% 50%, 0% 0%; }
+  50% { background-position: 100% 40%, 0% 60%, 0% 0%; }
+  100% { background-position: 0% 60%, 100% 40%, 0% 0%; }
+}
